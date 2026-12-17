@@ -630,3 +630,11 @@ html[lang="ar"] .topic p { font-size: 1rem; line-height: 1.8; }
 
 /* Arabic-Indic numerals must not split across a line */
 .nw { white-space: nowrap; }
+
+/* ---------- the names: the dentists the sources name ---------- */
+.roster { list-style: none; margin: clamp(1.4rem, 3vw, 2rem) 0 0; padding: 0; max-width: 44rem; }
+.roster li { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.7rem 0; border-bottom: 1px solid var(--line); }
+.roster__name { font-family: var(--serif); font-size: clamp(1.2rem, 2.4vw, 1.45rem); color: var(--ink); }
+.roster__meta { font-size: 0.8rem; color: var(--muted); text-align: end; }
+.roster li.is-own .roster__name { color: var(--blue); }
+@media (max-width: 560px) { .roster li { flex-direction: column; gap: 0.15rem; } .roster__meta { text-align: start; } }
