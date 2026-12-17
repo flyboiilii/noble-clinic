@@ -32,22 +32,25 @@ NWSPAN = re.compile(r'(<span class="nw">.*?</span>)', re.S)
 
 def wrap_text(chunk):
     out, inblock = [], False
-    for piece in NWSPAN.split(chunk):
-        if NWSPAN.fullmatch(piece):
-            out.append(piece)
+    for seg in NWSPAN.split(chunk):
+        if NWSPAN.fullmatch(seg):
+            out.append(seg)            # already wrapped: leave it alone
             continue
-        if piece.startswith("<"):
-            low = piece.lower()
-            if re.match(r"<(script|style)\b", low):
-                inblock = True
-            elif re.match(r"</(script|style)\s*>", low):
-                inblock = False
-            out.append(piece)
-            continue
-        if inblock:
-            out.append(piece)
-            continue
-        out.append(RUN.sub(lambda m: '<span class="nw">' + m.group() + "</span>", piece))
+        for piece in re.split(r"(<[^>]*>)", seg):
+            if not piece:
+                continue
+            if piece.startswith("<"):
+                low = piece.lower()
+                if re.match(r"<(script|style)\b", low):
+                    inblock = True
+                elif re.match(r"</(script|style)\s*>", low):
+                    inblock = False
+                out.append(piece)
+                continue
+            if inblock:
+                out.append(piece)
+                continue
+            out.append(RUN.sub(lambda m: '<span class="nw">' + m.group() + "</span>", piece))
     return "".join(out)
 
 
