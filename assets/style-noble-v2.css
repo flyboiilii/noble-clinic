@@ -611,3 +611,8 @@ bdi { unicode-bidi: isolate; }
   padding-top: 0;
   border-top: 0;
 }
+
+/* Arabic display type runs larger per character than the Latin serif, so the
+   same headline takes more lines. Stepped down a notch so it lands at three
+   or four lines instead of filling the first screen. */
+html[lang="ar"] .h1 { font-size: clamp(2.05rem, 4.6vw, 3.55rem); }
