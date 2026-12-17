@@ -627,3 +627,6 @@ html[lang="ar"] .topic h3 { font-family: "Amiri", var(--serif); font-size: 1.05r
 html[lang="ar"] .topic p { font-size: 1rem; line-height: 1.8; }
 
 .num-run { white-space: nowrap; }
+
+/* Arabic-Indic numerals must not split across a line */
+.nw { white-space: nowrap; }

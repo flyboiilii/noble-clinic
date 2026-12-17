@@ -89,19 +89,20 @@
      can split with the tail on the next line. Every run of Arabic-Indic digits
      is wrapped in a nowrap span so it stays one token. */
   (function () {
-    var re = /[\u0660-\u0669](?:[\u0660-\u0669\u066B\u066C\u2060])*/g;
+    var re = /[\u0660-\u0669][\u0660-\u0669\u066B\u066C]*/g;
     var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
     var nodes = [];
     while (walker.nextNode()) nodes.push(walker.currentNode);
     nodes.forEach(function (node) {
       if (!re.test(node.nodeValue)) { re.lastIndex = 0; return; }
       re.lastIndex = 0;
+      if (node.parentNode && node.parentNode.closest && node.parentNode.closest(".nw")) return;
       var frag = document.createDocumentFragment();
       var text = node.nodeValue, last = 0, m;
       while ((m = re.exec(text))) {
         if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
         var span = document.createElement("span");
-        span.className = "num-run";
+        span.className = "nw";
         span.textContent = m[0];
         frag.appendChild(span);
         last = m.index + m[0].length;
