@@ -9,12 +9,7 @@
    because the CDN caches by path and overwriting would leave the old bytes live. */
 
 window.GALLERY = [
-  { before: "ba/case-01-before.webp", after: "ba/case-01-after.webp" },
-  { before: "ba/case-02-before.webp", after: "ba/case-02-after.webp" },
-  { before: "ba/case-03v2-before.webp", after: "ba/case-03v2-after.webp" },
-  { before: "ba/case-04v2-before.webp", after: "ba/case-04v2-after.webp" },
-  { before: "ba/case-05-before.webp", after: "ba/case-05-after.webp" },
-  { before: "ba/case-06-before.webp", after: "ba/case-06-after.webp" }
+  { before: "ba/case-05-before.webp", after: "ba/case-05-after.webp" }
 ];
 
 (function () {
